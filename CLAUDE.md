@@ -15,7 +15,8 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
 - Keep it lighter than `../digiscreen` (the reference implementation; do not modify it).
 - Licence (2026-12-21): GPL-2.0-or-later like digiscreen, full text in `LICENSE`, SPDX headers in `screen.js` and
   `index.html`, credit to irpina/digiscreen at the top of README.md. digiscreen has no copyright line of its own,
-  only SPDX headers; keep the credit as "digiscreen by irpina". The user plans a public GitHub repo with Pages.
+  only SPDX headers; keep the credit as "digiscreen by irpina". Public repo https://github.com/woodypianoshack/elektron-gui, live page
+  https://woodypianoshack.github.io/elektron-gui/ (GitHub Pages from `main`, root; 2026-12-21).
 - Read-only: send only the Screenshot request (cmd 0x04). Never write commands.
 - Ask the user before committing or pushing. Update README.md and this file before every push.
 

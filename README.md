@@ -14,12 +14,18 @@ No firmware mod and nothing to install. The Elektron OS answers a read-only scre
 
 ## Use it
 
+**Live page: https://woodypianoshack.github.io/elektron-gui/**
+
+Open it in Chrome or Edge on a computer (or Chrome on Android) with the device plugged in over USB, and allow MIDI
+access. Nothing to install. Close Elektron Transfer and Overbridge first, if they hold the MIDI port.
+
+To run it locally instead:
+
 ```bash
 python3 -m http.server 8738 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8738/ in Chrome or Edge with the device plugged in over USB, and allow MIDI access
-(Chrome remembers it). The page connects by itself, also when the device is plugged in later; press **Connect**
+Then open http://127.0.0.1:8738/ (Chrome remembers the MIDI permission there). The page connects by itself, also when the device is plugged in later; press **Connect**
 if it does not. Close Elektron Transfer and Overbridge first, if they hold the MIDI port. Safari has no Web MIDI.
 
 ## Files
