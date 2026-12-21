@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// elektron-gui, a stripped-down rewrite of digiscreen by irpina (https://github.com/irpina/digiscreen).
+// This program is free software under the GNU General Public License, version 2 or (at your option) any later
+// version, WITHOUT ANY WARRANTY. See the LICENSE file.
 // Mirrors the 128 x 64 screen of an Elektron Model:Cycles (also Model:Samples, Digitakt, Digitone) over USB MIDI.
 // The device's OS answers a read-only screenshot request, part of the SysEx RPC that Elektron Transfer uses.
 // The page asks 10 times a second and draws each frame at its original size, one canvas pixel per screen pixel.

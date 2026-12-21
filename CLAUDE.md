@@ -12,8 +12,10 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
 - Display (2026-12-21, after testing): the canvas fills the window width, capped at the window height less room for
   the button line (`object-fit: contain` keeps the shape, `image-rendering: pixelated` keeps it sharp). Browser
   zoom was rejected because it zooms the text too.
-- Keep it lighter than `../digiscreen` (the reference implementation, GPL-2.0-or-later; read it, do not copy
-  code from it, do not modify it).
+- Keep it lighter than `../digiscreen` (the reference implementation; do not modify it).
+- Licence (2026-12-21): GPL-2.0-or-later like digiscreen, full text in `LICENSE`, SPDX headers in `screen.js` and
+  `index.html`, credit to irpina/digiscreen at the top of README.md. digiscreen has no copyright line of its own,
+  only SPDX headers; keep the credit as "digiscreen by irpina". The user plans a public GitHub repo with Pages.
 - Read-only: send only the Screenshot request (cmd 0x04). Never write commands.
 - Ask the user before committing or pushing. Update README.md and this file before every push.
 

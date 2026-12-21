@@ -1,5 +1,9 @@
 # elektron-gui
 
+**Based on [digiscreen](https://github.com/irpina/digiscreen) by irpina.** This is a stripped-down rewrite of it:
+the screenshot technique, the protocol details and their documentation come from digiscreen; the code here is a
+much smaller version with no settings. Like digiscreen, it is licensed GPL-2.0-or-later (see [LICENSE](LICENSE)).
+
 A bare-bones big screen for an Elektron Model:Cycles: a web page that shows the device's own 128 x 64 screen,
 refreshed 10 times a second, scaled to fill the window (sharp pixels, same shape). Resize the window to resize it.
 It should also work with a Model:Samples, Digitakt or Digitone (same request), but only the Model:Cycles is in
@@ -43,11 +47,15 @@ if it does not. Close Elektron Transfer and Overbridge first, if they hold the M
 Lighter than digiscreen on purpose: no Ping or version handshake, no settings, no themes, no change detection,
 no service worker; the request is a fixed byte list and the page draws straight from the answer.
 
-## Credits
+## Credits and licence
 
-The technique and the protocol details come from [digiscreen](https://github.com/irpina/digiscreen)
-(GPL-2.0-or-later), which tested the request in an emulator on five Elektron OSes. This page is a separate, much
-smaller implementation.
+The technique and the protocol details come from [digiscreen](https://github.com/irpina/digiscreen) by irpina,
+which worked out and tested the request in an emulator on five Elektron OSes. Changes from digiscreen: rewritten as
+two small files; dropped the stylesheet, Ping/version handshake, settings, adaptive rate, demo device, offline
+install, full screen and keep-awake; the screen fills the window in dark grey on a transparent background.
+
+GPL-2.0-or-later: free to use, share and change under the GNU General Public License, version 2 or any later
+version, with no warranty. The full text is in [LICENSE](LICENSE).
 
 An unofficial fan project by [Woody Piano Shack](https://www.youtube.com/@WoodyPianoShack). Not affiliated with
 or endorsed by Elektron. Model:Cycles is a trademark of Elektron Music Machines.
