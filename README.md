@@ -1,0 +1,53 @@
+# elektron-gui
+
+A bare-bones big screen for an Elektron Model:Cycles: a web page that shows the device's own 128 x 64 screen,
+refreshed 10 times a second, at its original size. Zoom the browser (Cmd +) to make it as big as you like.
+It should also work with a Model:Samples, Digitakt or Digitone (same request), but only the Model:Cycles is in
+use here.
+
+No firmware mod and nothing to install. The Elektron OS answers a read-only screenshot request over USB MIDI
+(part of the SysEx RPC that Elektron Transfer uses), and the page asks for one with Web MIDI.
+
+## Use it
+
+```bash
+python3 -m http.server 8738 --bind 127.0.0.1
+```
+
+Then open http://127.0.0.1:8738/ in Chrome or Edge with the device plugged in over USB, and allow MIDI access
+(Chrome remembers it). The page connects by itself, also when the device is plugged in later; press **Connect**
+if it does not. Close Elektron Transfer and Overbridge first, if they hold the MIDI port. Safari has no Web MIDI.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | A Connect button, a status line and a 128 x 64 canvas. No stylesheet; the canvas has one inline `image-rendering: pixelated` so the pixels stay sharp when you zoom |
+| `screen.js` | All the script: finds the device, asks for a screenshot every 100 ms, decodes and draws it |
+
+## How it works
+
+- Request (18 bytes, always the same apart from the seq byte):
+  `F0 00 20 3C 10 00 00 00 <seq> 00 00 04 00 00 00 00 00 F7`.
+- Answer: `F0 00 20 3C 10 00`, then 7-bit packed data (each group of 8 bytes: one byte with the top bits, then 7
+  bytes), then `F7`. Unpacked: u16 seq, u16 ref (= the request's seq), u8 cmd `84`, u8 format, u16 width 128,
+  u16 height 64, u32 length 1024, then the bitmap. Each column is 8 bytes, the bottom band of 8 rows first;
+  bit k of a byte is row k of its band, from the band's top.
+- The page asks on every MIDI output whose name looks like an Elektron device, each with its own seq, and keeps
+  only the one whose seq comes back. It listens on all matching inputs.
+- It sends the next request only once the last one is answered (or after a second), and not while the tab is
+  hidden.
+- Each request holds the device's incoming MIDI for roughly 12 ms (measured in an emulator), queued, not lost.
+  At 10 requests a second, keep an ear on timing if the device follows MIDI clock.
+
+Lighter than digiscreen on purpose: no Ping or version handshake, no settings, no themes, no change detection,
+no service worker; the request is a fixed byte list and the page draws straight from the answer.
+
+## Credits
+
+The technique and the protocol details come from [digiscreen](https://github.com/irpina/digiscreen)
+(GPL-2.0-or-later), which tested the request in an emulator on five Elektron OSes. This page is a separate, much
+smaller implementation.
+
+An unofficial fan project by [Woody Piano Shack](https://www.youtube.com/@WoodyPianoShack). Not affiliated with
+or endorsed by Elektron. Model:Cycles is a trademark of Elektron Music Machines.

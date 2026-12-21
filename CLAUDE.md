@@ -1,0 +1,31 @@
+# elektron-gui: notes for Claude
+
+A bare-bones screen mirror for the user's Elektron **Model:Cycles**: polls the OS's screenshot request over USB
+MIDI 10 times a second and draws the 128 x 64 frame at original size. See README.md for the protocol.
+
+## The user's rules (2026-12-21)
+
+- Follow the seqtrak-gui philosophy (sibling folder `../seqtrak-gui`): plain vanilla HTML and JavaScript, no
+  build step, no framework, minimal. **No CSS file** in this project (one inline `image-rendering: pixelated` on
+  the canvas keeps zoomed pixels sharp).
+- Auto-connect on page load, with a Connect button as fallback.
+- No settings: always 10 requests a second. Show the screenshot at original size; the user zooms the browser.
+- Keep it lighter than `../digiscreen` (the reference implementation, GPL-2.0-or-later; read it, do not copy
+  code from it, do not modify it).
+- Read-only: send only the Screenshot request (cmd 0x04). Never write commands.
+- Ask the user before committing or pushing. Update README.md and this file before every push.
+
+## Status
+
+- 2026-12-21: first version. Decoder checked pixel for pixel against digiscreen's captured frames
+  (`../digiscreen/test/vectors/shots/*.bin` vs `*.txt`, Model:Cycles, Model:Samples, Digitakt) in Chrome with a
+  fake Web MIDI device. Not yet tried on the real Model:Cycles.
+
+## Run
+
+`python3 -m http.server 8738 --bind 127.0.0.1` here, then http://127.0.0.1:8738/ in Chrome.
+
+## Privacy
+
+Never write the owner's real name, contact details or health details into any file, commit message or git author.
+Commits use the anonymous GitHub noreply identity in this repo's git config.
