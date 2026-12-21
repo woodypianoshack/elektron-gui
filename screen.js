@@ -105,6 +105,7 @@ function unpack7(d, start, end) {
 
 // Answer: u16 seq, u16 ref, u8 cmd, u8 format, u16 width, u16 height, u32 length, then the bitmap. Each column is
 // height / 8 bytes, the bottom band of 8 rows first; bit k of a byte is row k of its band, counted from its top.
+// A set bit is a dark pixel (checked on the real Model:Cycles).
 function draw(m) {
   const w = (m[6] << 8) | m[7], h = (m[8] << 8) | m[9], bands = h >> 3;
   if (!w || m.length < 14 + w * bands) return;
@@ -116,7 +117,7 @@ function draw(m) {
   const px = new Uint32Array(image.data.buffer);
   for (let x = 0; x < w; x++) {
     const col = 14 + x * bands + bands - 1;
-    for (let y = 0; y < h; y++) px[y * w + x] = (m[col - (y >> 3)] >> (y & 7)) & 1 ? WHITE : BLACK;
+    for (let y = 0; y < h; y++) px[y * w + x] = (m[col - (y >> 3)] >> (y & 7)) & 1 ? BLACK : WHITE;
   }
   ctx.putImageData(image, 0, 0);
 }

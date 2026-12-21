@@ -32,7 +32,7 @@ if it does not. Close Elektron Transfer and Overbridge first, if they hold the M
 - Answer: `F0 00 20 3C 10 00`, then 7-bit packed data (each group of 8 bytes: one byte with the top bits, then 7
   bytes), then `F7`. Unpacked: u16 seq, u16 ref (= the request's seq), u8 cmd `84`, u8 format, u16 width 128,
   u16 height 64, u32 length 1024, then the bitmap. Each column is 8 bytes, the bottom band of 8 rows first;
-  bit k of a byte is row k of its band, from the band's top.
+  bit k of a byte is row k of its band, from the band's top. A set bit is a dark pixel.
 - The page asks on every MIDI output whose name looks like an Elektron device, each with its own seq, and keeps
   only the one whose seq comes back. It listens on all matching inputs.
 - It sends the next request only once the last one is answered (or after a second), and not while the tab is
