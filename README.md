@@ -1,7 +1,7 @@
 # elektron-gui
 
 A bare-bones big screen for an Elektron Model:Cycles: a web page that shows the device's own 128 x 64 screen,
-refreshed 10 times a second, at its original size. Zoom the browser (Cmd +) to make it as big as you like.
+refreshed 10 times a second, scaled to fill the window (sharp pixels, same shape). Resize the window to resize it.
 It should also work with a Model:Samples, Digitakt or Digitone (same request), but only the Model:Cycles is in
 use here.
 
@@ -22,7 +22,7 @@ if it does not. Close Elektron Transfer and Overbridge first, if they hold the M
 
 | File | What it is |
 |---|---|
-| `index.html` | A Connect button, a status line and a 128 x 64 canvas. No stylesheet; the canvas has one inline `image-rendering: pixelated` so the pixels stay sharp when you zoom |
+| `index.html` | A Connect button, a status line and a 128 x 64 canvas. No stylesheet; one inline style on the canvas makes it fill the window width (and fit its height) without stretching or blurring |
 | `screen.js` | All the script: finds the device, asks for a screenshot every 100 ms, decodes and draws it |
 
 ## How it works

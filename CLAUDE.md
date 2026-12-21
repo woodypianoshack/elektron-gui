@@ -6,10 +6,12 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
 ## The user's rules (2026-12-21)
 
 - Follow the seqtrak-gui philosophy (sibling folder `../seqtrak-gui`): plain vanilla HTML and JavaScript, no
-  build step, no framework, minimal. **No CSS file** in this project (one inline `image-rendering: pixelated` on
-  the canvas keeps zoomed pixels sharp).
+  build step, no framework, minimal. **No CSS file** in this project. One inline style on the canvas only.
 - Auto-connect on page load, with a Connect button as fallback.
-- No settings: always 10 requests a second. Show the screenshot at original size; the user zooms the browser.
+- No settings: always 10 requests a second.
+- Display (2026-12-21, after testing): the canvas fills the window width, capped at the window height less room for
+  the button line (`object-fit: contain` keeps the shape, `image-rendering: pixelated` keeps it sharp). Browser
+  zoom was rejected because it zooms the text too.
 - Keep it lighter than `../digiscreen` (the reference implementation, GPL-2.0-or-later; read it, do not copy
   code from it, do not modify it).
 - Read-only: send only the Screenshot request (cmd 0x04). Never write commands.
@@ -19,7 +21,7 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
 
 - 2026-12-21: first version. Decoder checked pixel for pixel against digiscreen's captured frames
   (`../digiscreen/test/vectors/shots/*.bin` vs `*.txt`, Model:Cycles, Model:Samples, Digitakt) in Chrome with a
-  fake Web MIDI device. Not yet tried on the real Model:Cycles.
+  fake Web MIDI device. Tested on the real Model:Cycles the same day: works.
 
 ## Run
 
