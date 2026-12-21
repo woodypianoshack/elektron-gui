@@ -4,13 +4,14 @@
 // The technique comes from digiscreen (https://github.com/irpina/digiscreen, see its NOTES.md).
 
 const DEVICE = /elektron|model.?cycles|model.?samples|digitakt|digitone/i;   // MIDI port names to use
-const WHITE = 0xFFFFFFFF, BLACK = 0xFF000000;                                 // canvas pixels (ABGR)
+const DARK = 0xFF333333, LIGHT = 0xFFCCCCCC;    // canvas pixels (ABGR): dark grey #333333, light grey #CCCCCC
 
 const info = document.getElementById("status");
 const canvas = document.getElementById("screen");
 const ctx = canvas.getContext("2d");
 let image = ctx.createImageData(canvas.width, canvas.height);
-ctx.fillRect(0, 0, canvas.width, canvas.height);   // black until the first frame
+ctx.fillStyle = "#CCCCCC";
+ctx.fillRect(0, 0, canvas.width, canvas.height);   // light grey until the first frame
 
 let access = null;   // Web MIDI
 let outputs = [];    // the Elektron outputs found
@@ -117,7 +118,7 @@ function draw(m) {
   const px = new Uint32Array(image.data.buffer);
   for (let x = 0; x < w; x++) {
     const col = 14 + x * bands + bands - 1;
-    for (let y = 0; y < h; y++) px[y * w + x] = (m[col - (y >> 3)] >> (y & 7)) & 1 ? BLACK : WHITE;
+    for (let y = 0; y < h; y++) px[y * w + x] = (m[col - (y >> 3)] >> (y & 7)) & 1 ? DARK : LIGHT;
   }
   ctx.putImageData(image, 0, 0);
 }

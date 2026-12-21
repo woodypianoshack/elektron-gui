@@ -23,6 +23,7 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
   (`../digiscreen/test/vectors/shots/*.bin` vs `*.txt`, Model:Cycles, Model:Samples, Digitakt) in Chrome with a
   fake Web MIDI device. Tested on the real Model:Cycles the same day: works. Colours were
   inverted at first; a set bitmap bit is a dark pixel.
+  Colours (user's choice): dark grey #333333 and light grey #CCCCCC (`DARK`, `LIGHT` in screen.js).
 
 ## Run
 
