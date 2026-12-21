@@ -5,14 +5,14 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
 
 ## The user's rules (2026-12-21)
 
-- Follow the seqtrak-gui philosophy (sibling folder `../seqtrak-gui`): plain vanilla HTML and JavaScript, no
+- Follow the seqtrak-gui philosophy (the seqtrak-gui repo): plain vanilla HTML and JavaScript, no
   build step, no framework, minimal. **No CSS file** in this project. One inline style on the canvas only.
 - Auto-connect on page load, with a Connect button as fallback.
 - No settings: always 10 requests a second.
 - Display (2026-12-21, after testing): the canvas fills the window width, capped at the window height less room for
   the button line (`object-fit: contain` keeps the shape, `image-rendering: pixelated` keeps it sharp). Browser
   zoom was rejected because it zooms the text too.
-- Keep it lighter than `../digiscreen` (the reference implementation; do not modify it).
+- Keep it lighter than the digiscreen repo (third-party, the reference implementation; do not modify it).
 - Licence (2026-12-21): GPL-2.0-or-later like digiscreen, full text in `LICENSE`, SPDX headers in `screen.js` and
   `index.html`, credit to irpina/digiscreen at the top of README.md. digiscreen has no copyright line of its own,
   only SPDX headers; keep the credit as "digiscreen by irpina". Public repo https://github.com/woodypianoshack/elektron-gui, live page
@@ -23,7 +23,7 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
 ## Status
 
 - 2026-12-21: first version. Decoder checked pixel for pixel against digiscreen's captured frames
-  (`../digiscreen/test/vectors/shots/*.bin` vs `*.txt`, Model:Cycles, Model:Samples, Digitakt) in Chrome with a
+  (digiscreen's `test/vectors/shots/*.bin` vs `*.txt`, Model:Cycles, Model:Samples, Digitakt) in Chrome with a
   fake Web MIDI device. Tested on the real Model:Cycles the same day: works. Colours were
   inverted at first; a set bitmap bit is a dark pixel.
   Colours (user's choice): dark grey #333333 on transparent, so the page shows through (`DARK`, `CLEAR`
