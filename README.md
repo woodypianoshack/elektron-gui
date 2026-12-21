@@ -25,8 +25,8 @@ To run it locally instead:
 python3 -m http.server 8738 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8738/ (Chrome remembers the MIDI permission there). The page connects by itself, also when the device is plugged in later; press **Connect**
-if it does not. Close Elektron Transfer and Overbridge first, if they hold the MIDI port. Safari has no Web MIDI.
+Then open http://127.0.0.1:8738/ (Chrome remembers the MIDI permission there). The page connects by itself, also
+when the device is plugged in later; press **Connect** if it does not. Safari has no Web MIDI.
 
 ## Files
 
