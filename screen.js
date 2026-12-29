@@ -31,6 +31,7 @@ const request = seq => [0xF0, 0x00, 0x20, 0x3C, 0x10, 0x00, 0x00, 0x00, seq, 0x0
 document.getElementById("connect").onclick = connect;
 connect();
 setInterval(ask, 100);
+navigator.serviceWorker?.register("sw.js");   // works offline, see sw.js
 
 async function connect() {
   if (!navigator.requestMIDIAccess) {

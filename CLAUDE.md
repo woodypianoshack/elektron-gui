@@ -17,6 +17,9 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
   `index.html`, credit to irpina/digiscreen at the top of README.md. digiscreen has no copyright line of its own,
   only SPDX headers; keep the credit as "digiscreen by irpina". Public repo https://github.com/woodypianoshack/elektron-gui, live page
   https://woodypianoshack.github.io/elektron-gui/ (GitHub Pages from `main`, root; 2026-12-21).
+- Offline (2026-12-29): `sw.js`, a minimal service worker (no manifest, no app install). Network first with
+  `no-cache`, so updates arrive on the next online load; saved copy when offline. Add any new page file to its
+  precache list.
 - Read-only: send only the Screenshot request (cmd 0x04). Never write commands.
 - Ask the user before committing or pushing. Update README.md and this file before every push.
 
@@ -28,6 +31,10 @@ MIDI 10 times a second and draws the 128 x 64 frame at original size. See README
   inverted at first; a set bitmap bit is a dark pixel.
   Colours (user's choice): dark grey #333333 on transparent, so the page shows through (`DARK`, `CLEAR`
   in screen.js). Light grey was tried and rejected.
+
+- 2026-12-29: offline support added. Tested in headless Chrome with a local server: offline reload after one visit,
+  and an update picked up online then kept offline. The app's built-in browser pane cannot register service workers,
+  so test this in Chrome.
 
 ## Run
 

@@ -28,12 +28,16 @@ python3 -m http.server 8738 --bind 127.0.0.1
 Then open http://127.0.0.1:8738/ (Chrome remembers the MIDI permission there). The page connects by itself, also
 when the device is plugged in later; press **Connect** if it does not. Safari has no Web MIDI.
 
+After one visit the page also opens and reloads without an internet connection. When you are online it loads the
+latest version.
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `index.html` | A Connect button, a status line and a 128 x 64 canvas. No stylesheet; one inline style on the canvas makes it fill the window width (and fit its height) without stretching or blurring |
 | `screen.js` | All the script: finds the device, asks for a screenshot every 100 ms, decodes and draws it |
+| `sw.js` | A small service worker for offline use: network first, the saved copy when there is no connection |
 
 ## How it works
 
@@ -50,14 +54,14 @@ when the device is plugged in later; press **Connect** if it does not. Safari ha
 - Each request holds the device's incoming MIDI for roughly 12 ms (measured in an emulator), queued, not lost.
   At 10 requests a second, keep an ear on timing if the device follows MIDI clock.
 
-Lighter than digiscreen on purpose: no Ping or version handshake, no settings, no themes, no change detection,
-no service worker; the request is a fixed byte list and the page draws straight from the answer.
+Lighter than digiscreen on purpose: no Ping or version handshake, no settings, no themes, no change detection;
+the request is a fixed byte list and the page draws straight from the answer.
 
 ## Credits and licence
 
 The technique and the protocol details come from [digiscreen](https://github.com/irpina/digiscreen) by irpina,
 which worked out and tested the request in an emulator on five Elektron OSes. Changes from digiscreen: rewritten as
-two small files; dropped the stylesheet, Ping/version handshake, settings, adaptive rate, demo device, offline
+a few small files; dropped the stylesheet, Ping/version handshake, settings, adaptive rate, demo device, app
 install, full screen and keep-awake; the screen fills the window in dark grey on a transparent background.
 
 GPL-2.0-or-later: free to use, share and change under the GNU General Public License, version 2 or any later
