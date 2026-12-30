@@ -5,7 +5,8 @@ the screenshot technique, the protocol details and their documentation come from
 much smaller version with no settings. Like digiscreen, it is licensed GPL-2.0-or-later (see [LICENSE](LICENSE)).
 
 A bare-bones big screen for an Elektron Model:Cycles: a web page that shows the device's own 128 x 64 screen,
-refreshed 10 times a second, scaled to fill the window (sharp pixels, same shape). Resize the window to resize it.
+refreshed 10 times a second, scaled to fill the window (sharp pixels, same shape). Resize the window to resize it. Each page load picks a new random dark color for the
+pixels; reload for another one.
 It should also work with a Model:Samples, Digitakt or Digitone (same request), but only the Model:Cycles is in
 use here.
 
@@ -62,7 +63,7 @@ the request is a fixed byte list and the page draws straight from the answer.
 The technique and the protocol details come from [digiscreen](https://github.com/irpina/digiscreen) by irpina,
 which worked out and tested the request in an emulator on five Elektron OSes. Changes from digiscreen: rewritten as
 a few small files; dropped the stylesheet, Ping/version handshake, settings, adaptive rate, demo device, app
-install, full screen and keep-awake; the screen fills the window in dark grey on a transparent background.
+install, full screen and keep-awake; the screen fills the window in a random dark color, new on each page load, on a transparent background.
 
 GPL-2.0-or-later: free to use, share and change under the GNU General Public License, version 2 or any later
 version, with no warranty. The full text is in [LICENSE](LICENSE).

@@ -8,7 +8,7 @@
 // The technique comes from digiscreen (https://github.com/irpina/digiscreen, see its NOTES.md).
 
 const DEVICE = /elektron|model.?cycles|model.?samples|digitakt|digitone/i;   // MIDI port names to use
-const DARK = 0xFF333333, CLEAR = 0x00000000;    // canvas pixels (ABGR): dark grey #333333, transparent
+const DARK = 0xFF000000 | (Math.random() * 0x1000000 & 0x7F7F7F), CLEAR = 0x00000000;   // canvas pixels (ABGR): random dark, transparent
 
 const info = document.getElementById("status");
 const canvas = document.getElementById("screen");
